@@ -1,0 +1,9 @@
+crash_store/
+build/
+*.exe
+example_crash_reporter_server
+!scripts/
+.env
+*.env
+testdata/symbols/**
+!testdata/symbols/README.md

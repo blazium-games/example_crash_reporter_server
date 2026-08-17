@@ -1,0 +1,29 @@
+services:
+  crash-server:
+    build: .
+    ports:
+      - "8090:8090"
+    command:
+      - "-addr"
+      - "0.0.0.0:8090"
+      - "-data"
+      - "/data"
+      - "-stackwalk-bin"
+      - "/minidump_reader"
+      - "-symbols"
+      - "/symbols"
+    environment:
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL:-}
+      CRASH_STACKWALK_BIN: ${CRASH_STACKWALK_BIN:-}
+      CRASH_API_KEY: ${CRASH_API_KEY:-}
+    volumes:
+      - crash_store:/data
+      - ./testdata/symbols:/symbols:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  crash_store:

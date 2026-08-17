@@ -1,0 +1,9 @@
+crash_store/
+build/
+*.exe
+.git
+.gitignore
+README.md
+scripts/
+.env
+*.env
