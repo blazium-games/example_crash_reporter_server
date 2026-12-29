@@ -10,7 +10,7 @@ COPY thirdparty/breakpad ./thirdparty/breakpad
 RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
     && cmake --build build --target minidump_reader -j"$(nproc)"
 
-FROM golang:1.23-bookworm AS server
+FROM golang:1.26.12-bookworm AS server
 WORKDIR /src
 COPY go.mod ./
 COPY main.go ./
